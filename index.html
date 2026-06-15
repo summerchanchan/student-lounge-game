@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Lounge: Meet & Greet Game</title>
+  <style>
+    :root {
+      --ucf-gold: #ffc904;
+      --ucf-black: #000000;
+      --soft-gold: #fff4c2;
+      --cream: #fffaf0;
+      --ink: #1f1f1f;
+      --gray: #f3f3f3;
+      --teal: #2f7f7f;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 201, 4, 0.28), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(47, 127, 127, 0.18), transparent 35%),
+        linear-gradient(135deg, #fffaf0 0%, #f7f7f7 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1000px, 94vw);
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    .hero {
+      background: var(--ucf-black);
+      color: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      background: var(--ucf-gold);
+      border-radius: 50%;
+      opacity: 0.88;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.3rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .gold {
+      color: var(--ucf-gold);
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 1.7vw, 1.35rem);
+      line-height: 1.5;
+      color: #f4f4f4;
+      max-width: 760px;
+    }
+
+    .mascot-card {
+      background: white;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 20px;
+      min-height: 230px;
+      transform: rotate(1.5deg);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.22);
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .mascot {
+      font-size: 4.2rem;
+      animation: wiggle 2.8s infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      75% { transform: rotate(-2deg); }
+    }
+
+    .mascot-card h2 {
+      margin: 8px 0 6px;
+      font-size: 1.45rem;
+    }
+
+    .mascot-card p {
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.10);
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .instructions {
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .step {
+      background: var(--soft-gold);
+      border: 2px solid rgba(255, 201, 4, 0.55);
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 700;
+      min-height: 95px;
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ucf-black);
+      color: var(--ucf-gold);
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .game-card {
+      min-height: 310px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff7d6 100%);
+      border: 4px solid var(--ucf-black);
+      border-radius: 28px;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      box-shadow: 0 12px 0 var(--ucf-black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: "✨";
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 1.4rem;
+    }
+
+    .game-card::after {
+      content: "💬";
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      font-size: 1.4rem;
+    }
+
+    .category {
+      display: inline-block;
+      background: var(--ucf-black);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .prompt {
+      font-size: clamp(1.45rem, 3vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .tiny {
+      color: #555;
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .primary {
+      background: var(--ucf-gold);
+      color: var(--ucf-black);
+    }
+
+    .secondary {
+      background: var(--ucf-black);
+      color: white;
+    }
+
+    .ghost {
+      background: #ececec;
+      color: var(--ink);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 170px;
+      margin-top: 14px;
+      border-radius: 18px;
+      border: 2px solid rgba(0,0,0,0.12);
+      padding: 16px;
+      font: inherit;
+      resize: vertical;
+      background: #fff;
+    }
+
+    .copy-status {
+      min-height: 22px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-top: 10px;
+    }
+
+    .meme-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .meme {
+      background: white;
+      border-radius: 18px;
+      border: 2px solid rgba(0,0,0,0.08);
+      padding: 14px;
+      text-align: center;
+      font-weight: 900;
+      min-height: 120px;
+      display: grid;
+      place-items: center;
+    }
+
+    .meme .emoji {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: #565656;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 850px) {
+      .hero-content,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .meme-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .meme-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-content">
+        <div>
+          <div class="badge">SOW 5404 · Online Study Lounge</div>
+          <h1>Student Lounge <span class="gold">Meet & Greet</span></h1>
+          <p class="subtitle">
+            A quick, low-stress self-introduction game for sharing goals, fun facts,
+            study tips, and supportive replies before the course gets busy.
+          </p>
+        </div>
+        <div class="mascot-card" aria-label="Cute study mascot card">
+          <div class="mascot">📚☕</div>
+          <h2>Welcome, Research Humans!</h2>
+          <p>Grab a prompt, write your intro, reply to a classmate, and start the course with good energy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title">🎲 Prompt Spinner</h2>
+      <p class="instructions">
+        Click <strong>Draw a Prompt</strong>. Use the prompt to help write your self-introduction.
+        You can draw several prompts and choose the ones you like best.
+      </p>
+
+      <div class="steps">
+        <div class="step"><span>1</span><br />Draw a prompt.</div>
+        <div class="step"><span>2</span><br />Write your answer in the box.</div>
+        <div class="step"><span>3</span><br />Copy and post it in Canvas.</div>
+      </div>
+
+      <div class="game-card" id="gameCard">
+        <div>
+          <div class="category" id="category">Ready?</div>
+          <p class="prompt" id="promptText">Click the button to get your first introduction prompt.</p>
+          <div class="tiny" id="tinyText">No pressure. Friendly answers count.</div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="primary" onclick="drawPrompt()">Draw a Prompt 🎯</button>
+        <button class="ghost" onclick="resetGame()">Reset</button>
+      </div>
+
+      <label for="responseBox"><strong>Your draft response:</strong></label>
+      <textarea id="responseBox" placeholder="Type your answer here. Example: Hi everyone! My name is... After graduation, I hope to..."></textarea>
+
+      <div class="buttons">
+        <button class="primary" onclick="copyResponse()">Copy My Response 📋</button>
+        <button class="secondary" onclick="addTemplate()">Add Intro Template</button>
+      </div>
+      <div class="copy-status" id="copyStatus" role="status"></div>
+
+      <div class="meme-strip">
+        <div class="meme"><span class="emoji">🧠</span>Big research energy</div>
+        <div class="meme"><span class="emoji">🐢</span>Slow start is still a start</div>
+        <div class="meme"><span class="emoji">☕</span>Caffeine optional</div>
+        <div class="meme"><span class="emoji">✨</span>Professional but friendly</div>
+      </div>
+
+      <p class="footer-note">
+        Use this game to generate ideas, then post your final self-introduction and one peer reply in Canvas.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const prompts = [
+      {
+        category: "Future Goals",
+        text: "After graduation, what kind of social work setting or population are you interested in working with?",
+        tiny: "Examples: schools, hospitals, mental health, older adults, children and families, community practice, policy, etc."
+      },
+      {
+        category: "Future Goals",
+        text: "What is one social issue you care deeply about, and how might social work help address it?",
+        tiny: "Think about practice, advocacy, research, policy, or community work."
+      },
+      {
+        category: "Social Work Journey",
+        text: "Why did you choose social work as a career?",
+        tiny: "A personal, professional, or community-based reason all works."
+      },
+      {
+        category: "Social Work Journey",
+        text: "What is one value that drew you to social work?",
+        tiny: "Examples: dignity, justice, service, relationships, self-determination, advocacy."
+      },
+      {
+        category: "Fun Fact",
+        text: "Share one fun fact about yourself that your classmates would not know from reading your name.",
+        tiny: "Pets, hobbies, favorite snacks, travel stories, hidden talents, anything appropriate!"
+      },
+      {
+        category: "Fun Fact",
+        text: "What is one non-academic thing that helps you recharge?",
+        tiny: "This is a graduate-school survival question disguised as a fun question."
+      },
+      {
+        category: "Study Style",
+        text: "What is your study personality: planner, last-minute sprinter, color-coded note taker, coffee-powered scholar, or something else?",
+        tiny: "No judgment. The syllabus believes in deadlines; this lounge believes in honesty."
+      },
+      {
+        category: "Peer Connection",
+        text: "After reading a classmate’s post, ask one friendly follow-up question.",
+        tiny: "Example: What led you to that population? How did you get interested in that area?"
+      },
+      {
+        category: "Peer Connection",
+        text: "Find one thing you have in common with a classmate and reply to them.",
+        tiny: "Shared interests are the beginning of study buddy magic."
+      },
+      {
+        category: "Course Success",
+        text: "What is one strategy you will use to stay on track in this 7-week online course?",
+        tiny: "Examples: calendar reminders, early quiz review, weekly study block, study guide notes."
+      },
+      {
+        category: "Research Mindset",
+        text: "When you hear the word research, what is your first reaction?",
+        tiny: "Excited? Nervous? Curious? Suspicious of statistics? All valid starting points."
+      },
+      {
+        category: "Research Mindset",
+        text: "What is one thing you hope to learn in Social Work Research?",
+        tiny: "This can be about research design, data, ethics, evidence-based practice, or confidence."
+      }
+    ];
+
+    function drawPrompt() {
+      const randomIndex = Math.floor(Math.random() * prompts.length);
+      const currentPrompt = prompts[randomIndex];
+      document.getElementById("category").textContent = currentPrompt.category;
+      document.getElementById("promptText").textContent = currentPrompt.text;
+      document.getElementById("tinyText").textContent = currentPrompt.tiny;
+      document.getElementById("copyStatus").textContent = "";
+    }
+
+    function addTemplate() {
+      const template = `Hi everyone! My name is __________.
+
+After graduation, I am interested in ______________________________.
+
+I chose social work because ______________________________________.
+
+One or two fun facts about me: ___________________________________.
+
+I look forward to learning with everyone this semester!`;
+      const box = document.getElementById("responseBox");
+      if (box.value.trim().length > 0) {
+        box.value += "\n\n" + template;
+      } else {
+        box.value = template;
+      }
+      box.focus();
+    }
+
+    async function copyResponse() {
+      const text = document.getElementById("responseBox").value;
+      const status = document.getElementById("copyStatus");
+
+      if (!text.trim()) {
+        status.textContent = "Type your response first, then copy.";
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied! Paste it into the Canvas discussion.";
+      } catch (err) {
+        document.getElementById("responseBox").select();
+        document.execCommand("copy");
+        status.textContent = "Copied! Paste it into the Canvas discussion.";
+      }
+    }
+
+    function resetGame() {
+      document.getElementById("category").textContent = "Ready?";
+      document.getElementById("promptText").textContent = "Click the button to get your first introduction prompt.";
+      document.getElementById("tinyText").textContent = "No pressure. Friendly answers count.";
+      document.getElementById("responseBox").value = "";
+      document.getElementById("copyStatus").textContent = "";
+    }
+  </script>
+</body>
+</html>
